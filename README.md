@@ -8,7 +8,7 @@ Developed as part of the Integrative Programming and Technology course at the Un
 
 ---
 
-## 📌 Features
+## Features
 
 - 🤖 AI-powered Python tutoring assistant
 - 🧠 Step-by-step explanation of Python concepts
@@ -23,7 +23,7 @@ Developed as part of the Integrative Programming and Technology course at the Un
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 ### Frontend
 - Python Tkinter
@@ -44,7 +44,7 @@ Developed as part of the Integrative Programming and Technology course at the Un
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 StudyPYBot follows the **MVC (Model-View-Controller)** architecture:
 
@@ -54,7 +54,7 @@ StudyPYBot follows the **MVC (Model-View-Controller)** architecture:
 
 ---
 
-## 📖 Project Objectives
+## Project Objectives
 
 The project aims to:
 
@@ -76,7 +76,7 @@ The project aims to:
 
 ---
 
-## 🧪 Testing & Evaluation
+## Testing & Evaluation
 
 The system underwent several testing phases:
 
@@ -106,7 +106,7 @@ The system underwent several testing phases:
 
 ---
 
-## 📚 Related Research Support
+## Related Research Support
 
 The development of StudyPYBot is supported by studies highlighting the effectiveness of AI chatbots in education, particularly in:
 
@@ -123,7 +123,7 @@ The project also addresses common concerns regarding:
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 Possible future enhancements include:
 
@@ -136,7 +136,7 @@ Possible future enhancements include:
 
 ---
 
-## 👨‍💻 Developers
+## Developers
 
 Presented by:
 
@@ -146,7 +146,7 @@ Presented by:
 
 ---
 
-## 🏫 Academic Information
+## Academic Information
 
 **University of Makati**  
 J.P. Rizal Extension, West Rembo, Taguig, Metro Manila
@@ -157,13 +157,13 @@ J.P. Rizal Extension, West Rembo, Taguig, Metro Manila
 
 ---
 
-## 📄 License
+## License
 
 This project is intended for educational and academic purposes only.
 
 ---
 
-## 📬 Contact
+## Contact
 
 For inquiries, suggestions, or collaboration opportunities, please contact the project developers through their academic institution.
 
