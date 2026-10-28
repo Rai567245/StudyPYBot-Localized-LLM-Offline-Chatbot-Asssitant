@@ -66,7 +66,7 @@ The project aims to:
 
 ---
 
-## 🚀 How It Works
+## How It Works
 
 1. The user enters a Python-related question.
 2. The Logic Router checks the local knowledge base first.
