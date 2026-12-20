@@ -82,7 +82,7 @@ The system underwent several testing phases:
 - Animation behavior
 - Cursor visibility fixes
 
-## 📷 Sample Functionalities
+## Sample Functionalities
 
 - Python syntax assistance
 - Debugging support
