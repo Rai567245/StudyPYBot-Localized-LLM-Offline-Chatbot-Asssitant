@@ -4,7 +4,7 @@ StudyPYBot is an AI-powered educational chatbot designed to help beginners learn
 
 Developed as part of the Integrative Programming and Technology course at the University of Makati, the system integrates Natural Language Processing (NLP), a locally deployed language model, and a user-friendly dashboard interface to create an accessible and distraction-free learning environment.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d4ce643f-6d11-4502-a21f-f12747fd8dbe" />
+<img width="1856" height="1078" alt="image" src="https://github.com/user-attachments/assets/1db1c33c-8790-47c1-adfb-b78fe7df3585" />
 
 ---
 
