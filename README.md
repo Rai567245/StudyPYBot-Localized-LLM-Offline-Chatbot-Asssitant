@@ -6,22 +6,18 @@ Developed as part of the Integrative Programming and Technology course at the Un
 
 <img width="1856" height="1078" alt="image" src="https://github.com/user-attachments/assets/1db1c33c-8790-47c1-adfb-b78fe7df3585" />
 
----
-
 ## Features
 
-- 🤖 AI-powered Python tutoring assistant
-- 🧠 Step-by-step explanation of Python concepts
-- 💻 Offline-capable locally hosted LLM
-- 📚 Structured and focused learning environment
-- 🌙 Theme customization (Light/Dark mode)
-- 🗂️ Conversation history using JSON persistence
-- ⚡ Responsive dashboard with asynchronous processing
-- 📌 Recent Topics sidebar
-- 🔄 Real-time “Thinking...” animation
-- 🔒 Privacy-focused (No external API dependency)
-
----
+- AI-powered Python tutoring assistant
+- Step-by-step explanation of Python concepts
+- Offline-capable locally hosted LLM
+- Structured and focused learning environment
+- Theme customization (Light/Dark mode)
+- Conversation history using JSON persistence
+- Responsive dashboard with asynchronous processing
+- Recent Topics sidebar
+- Real-time “Thinking...” animation
+- Privacy-focused (No external API dependency)
 
 ## Technologies Used
 
@@ -42,8 +38,6 @@ Developed as part of the Integrative Programming and Technology course at the Un
 - Asynchronous Processing
 - CRUD-based Data Persistence
 
----
-
 ## System Architecture
 
 StudyPYBot follows the **MVC (Model-View-Controller)** architecture:
@@ -51,8 +45,6 @@ StudyPYBot follows the **MVC (Model-View-Controller)** architecture:
 - **Model** → Handles AI processing, tokenization, and JSON knowledge base
 - **View** → Gemini-inspired dashboard interface
 - **Controller** → Manages interaction between UI and AI logic
-
----
 
 ## Project Objectives
 
@@ -64,8 +56,6 @@ The project aims to:
 - Provide an accessible offline learning tool
 - Enhance student engagement through interactive tutoring
 
----
-
 ## How It Works
 
 1. The user enters a Python-related question.
@@ -73,8 +63,6 @@ The project aims to:
 3. If needed, the TinyLlama-1.1B model generates an AI response.
 4. The chatbot provides guided explanations and tutoring.
 5. Conversations are saved locally using JSON for review and progress tracking.
-
----
 
 ## Testing & Evaluation
 
@@ -94,8 +82,6 @@ The system underwent several testing phases:
 - Animation behavior
 - Cursor visibility fixes
 
----
-
 ## 📷 Sample Functionalities
 
 - Python syntax assistance
@@ -103,8 +89,6 @@ The system underwent several testing phases:
 - Algorithm explanation
 - Guided coding tutorials
 - Session history tracking
-
----
 
 ## Related Research Support
 
@@ -121,8 +105,6 @@ The project also addresses common concerns regarding:
 - Accessibility limitations
 - Ethical AI usage
 
----
-
 ## Future Improvements
 
 Possible future enhancements include:
@@ -134,8 +116,6 @@ Possible future enhancements include:
 - Improved contextual understanding
 - Expanded educational knowledge base
 
----
-
 ## Developers
 
 Presented by:
@@ -143,8 +123,6 @@ Presented by:
 - Drahcyer Andrew Molina **(Frontend & Backend Developer)**
 - Vanrey G. Magalong **(Full Stack Developer & Project Manager)**
 - Julian Carl Villanueva **(Backend Developer & QA)**
-
----
 
 ## Academic Information
 
@@ -155,16 +133,10 @@ J.P. Rizal Extension, West Rembo, Taguig, Metro Manila
 **Project Title:** StudyPYBot – A Localized LLM Chatbot Assistant  
 **Presentation Date:** May 15, 2026
 
----
-
 ## License
 
 This project is intended for educational and academic purposes only.
 
----
-
 ## Contact
 
 For inquiries, suggestions, or collaboration opportunities, please contact the project developers through their academic institution.
-
----
