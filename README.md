@@ -125,7 +125,7 @@ Presented by:
 
 - Drahcyer Andrew Molina **(Lead Researcher)**
 - Vanrey G. Magalong **(Full Stack Developer & Project Manager)**
-- Julian Carl Villanueva **(Backend Developer & QA)**
+- Julian Carl Villanueva **(Lead QA)**
 
 ## Academic Information
 
