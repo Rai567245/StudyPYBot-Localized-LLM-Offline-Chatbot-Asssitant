@@ -31,7 +31,7 @@ Developed as part of the Integrative Programming and Technology course at the Un
 
 ### Backend
 - Python
-- TinyLlama-1.1B
+- TinyLlama-1.1B, Qwen2.5-Coder 0.5B, Qwen2.5-Coder 1.5B, and Qwen2.5 1.5B Instruct (CA ai models)
 - JSON-based knowledge base
 - MVC (Model-View-Controller) architecture
 
