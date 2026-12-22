@@ -123,7 +123,7 @@ Possible future enhancements include:
 
 Presented by:
 
-- Drahcyer Andrew Molina **(Frontend & Backend Developer)**
+- Drahcyer Andrew Molina **(Lead Researcher)**
 - Vanrey G. Magalong **(Full Stack Developer & Project Manager)**
 - Julian Carl Villanueva **(Backend Developer & QA)**
 
