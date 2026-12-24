@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1797848841810203300",
+    "q": "How do programming helps to shape our modern technologies nowadays?",
+    "a": "Programming has played a significant role in shaping modern technologies as it provides the foundation for developing software applications that enable various industries such as finance, healthcare, e-commerce, transportation, and more. Programming languages like C++, Java, JavaScript, Python, and others have become essential tools for building complex systems that require high performance, security, and scalability. They allow programmers to write programs that interact with hardware devices, databases, and other external resources, making it easier to develop robust and efficient solutions. Additionally, programming enables developers to collaborate remotely through online platforms, enabling businesses to work together seamlessly across different geographic locations. Overall, programming plays a crucial role in shaping the future of technology and continues to evolve rapidly, driving innovations in fields ranging from artificial intelligence to virtual reality.",
+    "ts": "Dec 21, 2026  6:27 PM"
+  },
+  {
+    "id": "1797848849745811600",
+    "q": "What is programming?",
+    "a": "Programming is the process of creating software that performs specific tasks using computer languages such as C++, Java, JavaScript, and Python. The basic steps involved in programming include defining variables, writing statements (commands), organizing code into functions, testing for errors, and debugging. Programs written in these languages typically consist of instructions that tell computers how to perform certain actions. In other words, programming involves creating logical sequences of commands that allow machines to do something.",
+    "ts": "Dec 21, 2026  6:27 PM"
+  }
+]
