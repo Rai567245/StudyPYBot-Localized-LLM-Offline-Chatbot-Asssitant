@@ -19,6 +19,22 @@ _TITLE_RULES = [
 ]
 
 
+_AUTO_TAGS = {
+    "Loops": r"\b(for|while|loops?|iterate|iteration|range|break|continue)\b",
+    "Functions": r"\b(def|functions?|return|arguments?|parameters?|lambda|recursion)\b",
+    "Lists": r"\b(lists?|append|slic\w+|tuples?|arrays?|index(?:es)?|sort(?:ed)?)\b",
+    "Classes": r"\b(class(?:es)?|objects?|inherit\w*|self|__init__|methods?)\b",
+    "Errors": r"\b(errors?|exceptions?|traceback|bugs?|debug\w*|typeerror|indexerror|nameerror|syntaxerror|keyerror)\b",
+    "Basics": r"\b(variables?|print|input|strings?|integers?|floats?|data types?|operators?)\b",
+}
+
+
+def auto_tags(text):
+    """Topic tags guessed from keywords."""
+    low = str(text).lower()
+    return [tag for tag, pattern in _AUTO_TAGS.items() if re.search(pattern, low)]
+
+
 def make_title(text):
     """A short readable title from the first question."""
     s = re.sub(r"```.*", "", " ".join(str(text).split()), flags=re.S).strip(" \"'")
@@ -71,6 +87,24 @@ class SessionStore:
         return {"id": uuid.uuid4().hex[:12], "title": make_title(user), "created": now, "updated": now,
                 "pinned": False, "tags": [], "messages": []}
 
+    def _auto(self, s):
+        """Add topic tags guessed from the chat, except ones you removed."""
+        removed = {x.lower() for x in s.get("removed", [])}
+        have = {x.lower() for x in s.get("tags", [])}
+        text = s["title"] + " " + " ".join(m["user"] + " " + m["bot"][:200] for m in s["messages"])
+        added = False
+        for tag in auto_tags(text):
+            if tag.lower() not in removed and tag.lower() not in have and len(s.setdefault("tags", [])) < 4:
+                s["tags"].append(tag)
+                added = True
+        return added
+
+    def auto_tag_all(self):
+        changed = [self._auto(s) for s in self.sessions]
+        if any(changed):
+            self.save()
+        return sum(changed)
+
     def migrate(self, history, pinned):
         """Turn the old one-question-per-entry history into conversations (one each)."""
         latest = {}
@@ -84,6 +118,7 @@ class SessionStore:
             s = self._new(user, base + 60 * i)
             s["pinned"] = user in set(pinned)
             s["messages"].append({"user": user, "bot": bot})
+            self._auto(s)
             self.sessions.append(s)
         self.save()
 
@@ -95,6 +130,7 @@ class SessionStore:
             self.sessions.append(s)
         s["messages"].append({"user": user, "bot": bot})
         s["updated"] = now
+        self._auto(s)
         self.save()
         return s["id"]
 
@@ -124,10 +160,13 @@ class SessionStore:
             return False
         tags = s.setdefault("tags", [])
         match = next((x for x in tags if x.lower() == tag.lower()), None)
+        removed = s.setdefault("removed", [])
         if match:
             tags.remove(match)
+            removed.append(match.lower())                  # don't add it back automatically
         else:
             tags.append(tag)
+            s["removed"] = [x for x in removed if x != tag.lower()]
         self.save()
         return match is None
 

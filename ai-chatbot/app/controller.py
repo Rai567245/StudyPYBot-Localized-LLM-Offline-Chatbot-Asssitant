@@ -71,7 +71,7 @@ class ChatController:
             print(f"Error loading KB: {e}")
             return {}
 
-    def get_streaming_response(self, user_input, context=None, style="", use_kb=True):
+    def get_streaming_response(self, user_input, context=None, style="", use_kb=True, reference=""):
         """Processes user input using Knowledge Base first, then AI Fallback."""
         
         # 1. CLEAN INPUT: Remove punctuation and lowercase to match KB keys
@@ -103,7 +103,7 @@ class ChatController:
         
         full_response = ""
         # Get chunks from TinyLlama
-        for chunk in self.model.generate_streaming_response(user_input, context, style):
+        for chunk in self.model.generate_streaming_response(user_input, context, style, reference):
             full_response += chunk
             yield chunk
             
