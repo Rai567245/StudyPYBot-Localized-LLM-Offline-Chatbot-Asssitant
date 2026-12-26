@@ -33,7 +33,11 @@
     "created": 1798020214.7524033,
     "updated": 1798020214.7524033,
     "pinned": false,
-    "tags": [],
+    "tags": [
+      "Loops",
+      "Functions",
+      "Classes"
+    ],
     "messages": [
       {
         "user": "Explain indentation",
@@ -61,7 +65,11 @@
     "created": 1798020394.7524033,
     "updated": 1798115098.3165011,
     "pinned": true,
-    "tags": [],
+    "tags": [
+      "Loops",
+      "Functions",
+      "Basics"
+    ],
     "messages": [
       {
         "user": "How do programming helps to shape our modern technologies nowadays?",
@@ -83,7 +91,11 @@
     "created": 1798020454.7524033,
     "updated": 1798020454.7524033,
     "pinned": false,
-    "tags": [],
+    "tags": [
+      "Loops",
+      "Lists",
+      "Basics"
+    ],
     "messages": [
       {
         "user": "Explain this Python code:\n```python\nfor i in range(1, 6):\n    print(i, \"squared is\", i ** 2)\n```",
