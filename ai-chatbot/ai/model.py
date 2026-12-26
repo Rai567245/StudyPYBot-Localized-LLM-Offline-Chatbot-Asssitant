@@ -52,12 +52,19 @@ class StudyPYModel:
         model.to(self.device).eval()
         self.tokenizer, self.model, self.spec, self.model_id = tokenizer, model, spec, spec["id"]
 
-    def generate_streaming_response(self, user_input, history="", style=""):
+    def _system(self, style="", reference=""):
+        text = f"{SYSTEM_INSTRUCTION} {style}".strip()
+        if reference:
+            text += ("\n\nReference material from the learner's own checked notes. Use it when it answers the "
+                     "question and do not contradict it:\n" + reference)
+        return text
+
+    def generate_streaming_response(self, user_input, history="", style="", reference=""):
         if self.model is None:
             yield "The AI model isn't loaded. Pick one from the status pill at the top."
             return
         tok = self.tokenizer
-        messages = [{"role": "system", "content": f"{SYSTEM_INSTRUCTION} {style}".strip()},
+        messages = [{"role": "system", "content": self._system(style, reference)},
                     {"role": "user", "content": f"{history}\n{user_input}".strip()}]
         # Each model has its own chat format; the tokenizer knows it.
         prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
