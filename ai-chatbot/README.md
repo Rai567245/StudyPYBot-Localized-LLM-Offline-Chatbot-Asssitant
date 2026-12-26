@@ -2,6 +2,9 @@
 
 StudyPYBot is an AI-powered chatbot developed using Python that can interact with users through natural language. It is designed to assist students and general users by answering questions, providing explanations, and simulating human-like conversations. The system integrates basic artificial intelligence concepts such as Natural Language Processing (NLP) and context-aware responses.
 
+<img width="1857" height="1078" alt="image" src="https://github.com/user-attachments/assets/83912f75-a7f0-486f-9bf8-07bbe5c5a5c7" />
+<img width="1857" height="1078" alt="image" src="https://github.com/user-attachments/assets/a78e9d22-3db1-42ce-89ba-41bb8f58efde" />
+
 ## Features
 
 - AI-powered Python tutoring assistant
