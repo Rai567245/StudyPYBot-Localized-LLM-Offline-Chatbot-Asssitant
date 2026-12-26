@@ -45,6 +45,7 @@ from gui.practice_view import PracticeMixin
 from gui.visualizer_view import VisualizerMixin
 from gui.sidebar_features import SidebarMixin
 from gui.extras_view import ExtrasMixin
+from gui.insights_view import InsightsMixin
 from app.tutor_modes import LEVEL_KEYS, MODE_KEYS, style_text
 from app.practice import CHALLENGES as CHALLENGE_SET
 from app.followups import FOLLOW_UPS
@@ -699,7 +700,7 @@ class ScrollFrame(tk.Frame):
 
 
 # ====================================================================== app
-class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
+class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin, InsightsMixin):
     def __init__(self, root, controller):
         self.root = root
         self.controller = controller
@@ -736,6 +737,7 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
         self.quiz_best = [int(x) for x in s["quiz_best"]]
         self.notes = self._notes_load()
         self._init_sidebar_features()
+        self._init_insights()
         self._note_filter, self._note_ph, self._note_cards = "", True, {}
         self.study_sub, self.quiz = "cards", None
         self._pal = None
@@ -2230,6 +2232,9 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
                 txt.insert("end", "     ", "codehead")
                 self._clickable_tag(txt, f"viz{n}", "Visualize", t["muted"], t["txt"],
                                     lambda c=code: self._visualize_code(c))
+                txt.insert("end", "     ", "codehead")
+                self._clickable_tag(txt, f"save{n}", "Save", t["muted"], t["txt"],
+                                    lambda c=code: self._save_chat_code(c))
         txt.insert("end", "\n", "codehead")
         start = txt.index("end-1c")
         txt.insert("end", code + "\n", "codeblock")
@@ -2528,9 +2533,12 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
         if (m is not self.messages[-1] or self.running or foot is None or not foot.winfo_exists()
                 or not m["text"].strip() or m["text"].startswith("⚠")):
             return
-        row = tk.Frame(foot.master, bg=t["entry"])
+        box = tk.Frame(foot.master, bg=t["entry"])
+        box.pack(anchor="w", fill="x")
+        self._chips = box
+        self._show_sources(box, m)
+        row = tk.Frame(box, bg=t["entry"])
         row.pack(anchor="w", pady=(6, 0))
-        self._chips = row
         for label, prompt in FOLLOW_UPS:
             chip = RoundBox(row, t["entry"], t["soft"], None, radius=13, padx=4, pady=3)
             chip.pack(side="left", padx=(0, 6))
@@ -2619,8 +2627,12 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
         self._update_send_btn()
         self.set_status("thinking")
         self._scroll_bottom()
-        threading.Thread(target=self._worker, args=(msg, self.run_q, self.stop_event, self._session_context(),
-                               style_text(self.tutor_mode, self.tutor_level), self.tutor_mode == "explain"),
+        mode_now, self._mode_once = self._mode_once or self.tutor_mode, None
+        hits, reference = self._find_sources(msg)
+        self._pending_sources = hits
+        threading.Thread(target=self._worker,
+                         args=(msg, self.run_q, self.stop_event, self._session_context(),
+                               style_text(mode_now, self.tutor_level), mode_now == "explain", reference),
                          daemon=True).start()
         self._animate_typing(bm)
         if self._poll_job:
@@ -2629,11 +2641,12 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
         self._log_activity()
         self._goal("chat")
 
-    def _worker(self, msg, q, stop, ctx=None, style="", use_kb=True):
+    def _worker(self, msg, q, stop, ctx=None, style="", use_kb=True, reference=""):
         gen = None
         try:
             try:
-                gen = self.controller.get_streaming_response(msg, context=ctx, style=style, use_kb=use_kb)
+                gen = self.controller.get_streaming_response(msg, context=ctx, style=style, use_kb=use_kb,
+                                                             reference=reference)
             except TypeError:                  # an older controller without these options
                 try:
                     gen = self.controller.get_streaming_response(msg, context=ctx)
@@ -2701,6 +2714,7 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
             elif not cur["text"].strip():
                 cur["text"] = "(stopped)" if stopped else "(no response)"
             cur["done"] = True
+            cur["sources"], self._pending_sources = ([] if err or stopped else self._pending_sources), []
             if not err and not stopped and cur["text"].strip() and cur["text"] != "(no response)":
                 self._session_record(cur)
             if cur["txt"].winfo_exists():
@@ -3706,6 +3720,7 @@ class StudyPYGUI(PracticeMixin, VisualizerMixin, SidebarMixin, ExtrasMixin):
         if failed and not res.get("stopped"):
             self._code_error = (res.get("err", ""), bool(res.get("timeout")))
             self.code_explain_btn.pack(side="right")
+            self._log_mistake("Run", res.get("err", ""), bool(res.get("timeout")))
 
     def _code_explain(self):
         if self._code_error is None:

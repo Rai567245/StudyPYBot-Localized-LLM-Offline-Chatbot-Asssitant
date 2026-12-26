@@ -72,6 +72,10 @@ class ExtrasMixin:
             due = left = 0
         if due:
             return "Review", f"{due} card{'s' if due != 1 else ''} due", "Keep your memory fresh", self.open_my_cards
+        weak = self._weak_topic()
+        if weak and weak[2] >= 3:
+            topic, etype, n = weak
+            return ("Practise", topic, f"{n} {etype}s this week", lambda x=topic: self._practise_topic(x))
         retry = [(rec.get("fails", 0), c) for c in CHALLENGES for rec in [self.practice.get(c["key"], {})]
                  if rec.get("fails") and not rec.get("solved")]
         if retry:

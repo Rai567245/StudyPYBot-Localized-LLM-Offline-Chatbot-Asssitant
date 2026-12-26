@@ -38,6 +38,8 @@ class VisualizerMixin:
                               dim_msg="This program ran too long to trace." if res.get("timeout") else None)
             self.code_status.config(text="Could not trace this code", fg=t["danger"])
             return
+        if report["error"]:
+            self._log_mistake("Visualize", report["error"])
         if report["error"] and len(report["steps"]) <= 1:     # it never started: syntax error
             self._fill_output(self.code_out, "", report["error"])
             self._code_error = (report["error"], False)

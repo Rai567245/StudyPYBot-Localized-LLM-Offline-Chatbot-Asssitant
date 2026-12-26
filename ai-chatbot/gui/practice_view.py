@@ -80,6 +80,9 @@ class PracticeMixin:
                  padx=14, pady=6).pack(side="left")
         self.pr_status = tk.Label(head, text="", font=self.F(-2), fg=t["muted"], bg=t["code_head"], padx=14)
         self.pr_status.pack(side="right")
+        self.pr_help = tk.Label(head, text="Ask the bot for help", font=self.F(-2, "bold"), fg=t["accent"],
+                                bg=t["code_head"], padx=10, cursor="hand2")
+        self.pr_help.bind("<Button-1>", lambda e: self._practice_help())
         self.pr_out = tk.Text(obox.inner, wrap="word", font=(mono, fs - 1), height=8, bg=t["code_bg"],
                               fg=t["code_fg"], bd=0, highlightthickness=0, padx=14, pady=10, width=20)
         self.pr_out.pack(fill="x")
@@ -190,6 +193,7 @@ class PracticeMixin:
         self._practice_stash()
         self.pr_editor.tag_remove("errline", "1.0", "end")
         self.pr_editor.edit_modified(False)
+        self.pr_help.pack_forget()
         self._pr_write([("Checking…", "dim")])
         self.pr_status.config(text="Checking…", fg=self.t["warn"])
         code = self.pr_editor.get("1.0", "end-1c")
@@ -205,10 +209,13 @@ class PracticeMixin:
         if solved:
             if not rec["solved"]:
                 self.session["solved"] += 1
+                rec["on"] = date.today().isoformat()
                 self._goal("solved")
             rec["solved"] = True
         else:
             rec["fails"] += 1
+            err_text = (report["error"] if report else res.get("err", "")) or next((r[4] for r in results if r[4]), "")
+            self._log_mistake("Practice", err_text, bool(res.get("timeout")), challenge=ch)
         self._log_activity()
         if self.mode != "practice":
             return
@@ -232,6 +239,10 @@ class PracticeMixin:
                 self.pr_editor.tag_add("errline", f"{line}.0", f"{line + 1}.0")
         if printed.strip():
             parts.append(("\n\nYour code printed:\n" + printed.strip()[:1500], "dim"))
+        if not solved:
+            self._pr_last = {"ch": ch, "code": self.pr_editor.get("1.0", "end-1c"), "error": error or "",
+                             "fails": [(r[0], r[2], r[3]) for r in results if not r[1]]}
+            self.pr_help.pack(side="right")
         self._pr_write(parts)
         self.pr_status.config(text="Solved" if solved else f"{passed} of {len(ch['tests'])} tests passed",
                               fg=self.t["success" if solved else "danger"])
@@ -365,6 +376,8 @@ class PracticeMixin:
         for c in CHALLENGES:
             topics.setdefault(c["topic"], []).append(self.practice.get(c["key"], {}))
         self._progress_heatmap(body)
+        self._progress_week(body)
+        self._progress_mistakes(body)
         section("Challenges by topic", [
             (name, f"{sum(1 for r in recs if r.get('solved'))} of {len(recs)}") for name, recs in topics.items()])
         weak = [c for c in CHALLENGES if self.practice.get(c["key"], {}).get("fails")
